@@ -8,6 +8,7 @@
   --warning: #f59e0b;
   --danger: #ef4444;
   --bg-dark: #0a0a0f;
+  --bg-body: var(--bg-dark);
   --bg-card: rgba(17, 17, 27, 0.8);
   --bg-card-hover: rgba(30, 30, 45, 0.9);
   --bg-input: rgba(40, 40, 60, 0.6);

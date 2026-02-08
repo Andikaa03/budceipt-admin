@@ -115,28 +115,57 @@
         </div>
       </div>
 
-      <!-- New Users This Month -->
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+      <!-- User Growth Stats -->
+      <h2 class="text-xl font-bold text-white mb-4">User Growth</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <!-- Today -->
         <div class="card p-6">
           <div class="flex items-center gap-4">
-            <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-cyan-500/20 to-blue-500/20 flex items-center justify-center">
-              <UserPlus class="w-8 h-8 text-cyan-400" />
+            <div class="w-12 h-12 rounded-xl bg-emerald-500/10 flex items-center justify-center">
+              <Clock class="w-6 h-6 text-emerald-400" />
             </div>
             <div>
-              <p class="text-4xl font-bold text-white">{{ stats.new_users_this_month }}</p>
-              <p class="text-[var(--text-secondary)]">New users in {{ getMonthName(selectedMonth) }}</p>
+              <p class="text-2xl font-bold text-white">{{ stats.new_users_today }}</p>
+              <p class="text-sm text-[var(--text-secondary)]">Today</p>
             </div>
           </div>
         </div>
 
+        <!-- 7 Days -->
         <div class="card p-6">
           <div class="flex items-center gap-4">
-            <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-green-500/20 to-emerald-500/20 flex items-center justify-center">
-              <Clock class="w-8 h-8 text-green-400" />
+            <div class="w-12 h-12 rounded-xl bg-blue-500/10 flex items-center justify-center">
+              <UserPlus class="w-6 h-6 text-blue-400" />
             </div>
             <div>
-              <p class="text-4xl font-bold text-white">{{ stats.new_users_today }}</p>
-              <p class="text-[var(--text-secondary)]">New users today</p>
+              <p class="text-2xl font-bold text-white">{{ stats.new_users_last_7_days }}</p>
+              <p class="text-sm text-[var(--text-secondary)]">Last 7 Days</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 30 Days -->
+        <div class="card p-6">
+          <div class="flex items-center gap-4">
+            <div class="w-12 h-12 rounded-xl bg-purple-500/10 flex items-center justify-center">
+              <UserPlus class="w-6 h-6 text-purple-400" />
+            </div>
+            <div>
+              <p class="text-2xl font-bold text-white">{{ stats.new_users_last_30_days }}</p>
+              <p class="text-sm text-[var(--text-secondary)]">Last 30 Days</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Month -->
+        <div class="card p-6">
+          <div class="flex items-center gap-4">
+            <div class="w-12 h-12 rounded-xl bg-cyan-500/10 flex items-center justify-center">
+              <UserPlus class="w-6 h-6 text-cyan-400" />
+            </div>
+            <div>
+              <p class="text-2xl font-bold text-white">{{ stats.new_users_this_month }}</p>
+              <p class="text-sm text-[var(--text-secondary)]">This Month</p>
             </div>
           </div>
         </div>
@@ -157,6 +186,8 @@ const stats = ref({
   free_users: 0,
   verified_users: 0,
   new_users_today: 0,
+  new_users_last_7_days: 0,
+  new_users_last_30_days: 0,
   new_users_this_month: 0,
   total_quota_used: 0,
   total_quota_limit: 0,
